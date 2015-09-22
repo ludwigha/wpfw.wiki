@@ -55,6 +55,8 @@ $myPlugin->shortcode(array
 ***
 
 ### admin_menu
+Creates a custom menu-item in the admin menu sidebar and registers a hook to callback your controller for outputting the page content when the linked menu page is requested. 
+
 | Key           |               |     |
 | ------------- |-------------| -----:|
 | label         | The on-screen name text for the menu | Required |
