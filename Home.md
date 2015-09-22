@@ -1,6 +1,22 @@
 Welcome to the wpfw wiki!
 
 ### Setup
+#### File-structure
+```
+├── index.php
+├── controllers/
+├── assets/
+    ├── css/
+    ├── img/
+    ├── js/
+    └── fonts/
+├── models/
+├── libraries/
+     └── WPFW/
+└── views/
+```
+
+
 ##### With init-class
 ```
 include_once('libraries/WPFW/WPFW.php');
