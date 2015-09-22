@@ -1,8 +1,61 @@
 Welcome to the wpfw wiki!
 
+### Setup
+##### With init-class
+```
+include_once('libraries/WPFW/WPFW.php');
 
-## admin_menu
-| Key           |               |    $1 |
+class myPlugin extends wpfw{
+	function __construct($setup){
+		parent::__construct($setup);
+	
+		// Add you code here 
+
+		$this->run();
+	}
+}
+
+$config['environment'] = 'development'; // development,testing or production
+$myPlugin = new myPlugin($config);
+```
+
+##### Without init-class
+```
+include_once('libraries/WPFW/WPFW.php');
+
+$config['environment'] = 'development'; // development,testing or production
+$myPlugin = new WPFW($config);
+
+// Your code here
+
+$myPlugin->run();
+
+```
+
+***
+
+### shortcode
+| Key           |               |     |
+| ------------- |-------------| -----:|
+| name         | Shortcode tag to be searched in post content | Required |
+| controller         | The name of the controller to run when shortcode is found. The file with the same controller should be located in the controllers folder or in the base folder.  | Required |
+
+##### Example
+```
+$myPlugin->shortcode(array
+			(
+			'name'			=>'testPlugin',
+			'controller'	=>'startController',
+			)
+		);
+
+```
+
+
+***
+
+### admin_menu
+| Key           |               |     |
 | ------------- |-------------| -----:|
 | label         | The on-screen name text for the menu | Required |
 | controller    | The name of the controller for this page. The file with the same controller should be located in the controllers folder or in the base folder.      |   Required |
@@ -14,7 +67,7 @@ Welcome to the wpfw wiki!
 
 ##### Example
 ```
-$app->admin_menu(array(
+$myPlugin->admin_menu(array(
 			array
 			(
 			'label'			=> 'Your Plugin',
@@ -48,3 +101,26 @@ $app->admin_menu(array(
 * 75 - Tools
 * 80 - Settings
 * 99 - Separator
+
+***
+
+
+### style
+
+#### admin_style()
+This style is loaded on the admin dashboard only.
+```
+$myPlugin->admin_style(array('asset/css/admin.css','asset/css/admin2.css'));
+// or
+$myPlugin->admin_style('asset/css/admin.css');
+
+```
+
+#### front_style()
+This style is loaded on the front page of the site only.
+```
+$myPlugin->front_style(array('asset/css/front.css','asset/css/front2.css'));
+// or
+$myPlugin->front_style('asset/css/front.css');
+
+```
