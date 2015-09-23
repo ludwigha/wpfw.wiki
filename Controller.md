@@ -103,7 +103,8 @@ class Model_name extends CI_Model {
 Your models will typically be loaded and called from within your controller functions. To load a model you will use the following function:
 ```
 $this->load->model('Model_name');
-``
+```
+
 Once loaded, you will access your model functions using an object with the same name as your class:
 ```
 $this->load->model('Model_name');
@@ -128,4 +129,4 @@ class YouController extends WPController {
 ```
 
 
-### Load library
+## Libraries
